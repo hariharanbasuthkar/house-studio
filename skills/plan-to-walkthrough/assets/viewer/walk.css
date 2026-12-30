@@ -1,0 +1,31 @@
+:root{--paper:#f7f8f6;--ink:#26302c;--soft:#5f6b66;--sans:"Segoe UI",system-ui,-apple-system,sans-serif;--e:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#1b211e;color:var(--ink);font:400 16px/1.5 var(--sans)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+#view,#view canvas{position:absolute;inset:0;width:100%;height:100%}
+#view{cursor:grab;touch-action:none;outline-offset:-4px}#view.on{cursor:grabbing}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}.bar :focus-visible{outline-color:var(--ink)}
+.top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 24px;background:var(--paper)}
+h1{font-size:19px;font-weight:600;line-height:1.3}.top p{font-size:14px;color:var(--soft);text-align:right}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 24px calc(12px + var(--e));background:var(--paper)}
+.seg{display:flex;gap:6px}.seg button,select{border:1px solid var(--ink);background:none;border-radius:6px;padding:8px 14px;white-space:nowrap}
+.seg button:hover,.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+select{max-width:220px;margin-left:6px;background:var(--paper)}option{color:#111;background:#fff}
+#stick{position:absolute;left:24px;bottom:calc(140px + var(--e));width:116px;height:116px;border-radius:50%;background:rgba(20,28,24,.35);border:2px solid rgba(255,255,255,.65);touch-action:none;display:none}
+#stick i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--paper)}
+@media(pointer:coarse){#stick{display:block}}
+.note{position:absolute;left:50%;top:72px;transform:translateX(-50%);width:max-content;max-width:min(480px,calc(100% - 48px));background:rgba(20,28,24,.84);color:#fff;padding:8px 16px;border-radius:6px;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+.note.on{opacity:1}
+.load{position:absolute;inset:0;display:grid;place-items:center;padding:24px;background:#1b211e;color:#fff;font-size:20px;text-align:center;transition:opacity .5s}
+.load.off{opacity:0;pointer-events:none}
+.map{position:absolute;right:24px;top:68px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.map button{border:0;border-radius:6px;padding:8px 14px;background:var(--paper);font-size:15px}.map button:hover{background:#fff}.map :focus-visible{outline-color:var(--ink);box-shadow:0 0 0 5px #fff}
+#plan{background:var(--paper);border-radius:6px;padding:12px 12px 8px}
+#plan svg{display:block;margin:auto;max-width:220px;height:min(42vh,340px)}
+#plan p{font-size:14px;line-height:1.35;text-align:center;margin-top:6px;max-width:220px;min-width:112px}
+#plan path{fill:#e6e8e2;stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer}
+#plan path.here{fill:#c9d3c4}#plan path:hover{fill:#a9bba4}
+#plan .you{pointer-events:none}#plan .you circle{fill:#b4431f;stroke:#fff;stroke-width:.12}#plan .you polygon{fill:#b4431f;opacity:.4}
+@media(max-width:700px){.map{right:16px}#plan svg{max-width:170px;height:min(36vh,280px)}.top{padding:10px 16px}.bar{padding:10px 16px calc(10px + var(--e))}.seg{flex:1 0 100%}.seg button{flex:1;padding:8px 6px}label{flex:1;display:flex;align-items:center;white-space:nowrap}select{flex:1;max-width:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

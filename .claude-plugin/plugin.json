@@ -1,0 +1,7 @@
+{
+  "name": "house-studio",
+  "version": "0.2.0",
+  "description": "Turn an architect's floor plan and a few style images into a realistic 3D house that clients can walk through in a browser. Asks a person before anything goes on a public link.",
+  "author": {"name": "Hariharan Basuthkar"},
+  "keywords": ["architecture", "interior design", "floor plan", "3d", "walkthrough", "blender"]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "house-studio",
+  "description": "Floor plan to walkable 3D house",
+  "owner": {"name": "Hariharan Basuthkar"},
+  "plugins": [{"name": "house-studio", "source": "./", "description": "Turn a floor plan and style images into a walkable 3D house page"}]
+}

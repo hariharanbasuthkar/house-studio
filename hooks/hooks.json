@@ -1,0 +1,17 @@
+{
+  "description": "Asks a person before a website is published",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/ask_before_publish.py\" 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/hooks/ask_before_publish.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
